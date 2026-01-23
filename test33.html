@@ -1,0 +1,3845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTonic Times | Science & Technology News</title>
+    <meta name="description" content="Your trusted source for science and technology news. We deliver precise, thoughtful reporting on the innovations that shape tomorrow.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #12ABB0;
+            --primary-light: rgba(18, 171, 176, 0.1);
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* === CHANGE 3: SMOOTH IMAGE LOADING === */
+        img[loading="lazy"] {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        img.loaded {
+            opacity: 1;
+        }
+        
+        /* === LAZY LOADING ANIMATIONS === */
+        .section-placeholder {
+            min-height: 400px;
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .section-loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+        
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+        
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+        
+        /* === SKELETON LOADERS FOR CAROUSEL ONLY (CHANGE 1) === */
+        .carousel-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+            border-radius: 8px;
+        }
+        
+        .carousel-skeleton-img {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+        
+        /* === MODIFIED: 3-BAR MENU BUTTON ON LEFT SIDE - POSITION FIXED === */
+        .menu-toggle {
+            background: transparent;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            padding: 0;
+            z-index: 1001;
+            position: absolute;
+            left: 16px; /* Keep on left */
+            top: 16px; /* Changed from 50% transform to fixed top position */
+            transform: none; /* Remove translateY */
+        }
+
+        .menu-toggle:hover {
+            background: rgba(18, 171, 176, 0.08);
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 22px;
+            border-radius: 2px;
+            background: #111;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        /* Open state — morph to X */
+        .menu-toggle.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .menu-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* === MODIFIED: COMPACT MENU CARD - POSITION & VISIBILITY FIX === */
+        .menu-card {
+            position: fixed;
+            top: 70px; /* Closer to toggle */
+            left: 16px; /* Align with toggle */
+            width: 280px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+            transform: translateX(-105%) scale(0.95); /* Start scaled down and hidden */
+            transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+            z-index: 1000;
+            padding: 1.5rem;
+            max-height: 70vh;
+            overflow-y: auto;
+            border: 1px solid #f0f0f0;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .menu-card.open {
+            transform: translateX(0) scale(1); /* Appears from left */
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .menu-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .menu-close {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .menu-close:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .menu-close svg {
+            width: 20px;
+            height: 20px;
+            stroke: #111;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .menu-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu-item {
+            margin-bottom: 0.05rem;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.75rem 1rem 0.75rem 0.5rem;
+            color: #111;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-link:hover {
+            background: rgba(18, 171, 176, 0.1);
+            transform: translateX(4px); /* Changed from -4px to 4px for left menu */
+            color: #12ABB0;
+        }
+
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        /* Backdrop */
+        .backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 999;
+        }
+
+        .backdrop.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* === TECH VISUALS FOR HEADER BACKGROUND === */
+        .tech-visuals {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.2; /* INCREASED OPACITY */
+        }
+
+        /* Orbiting Data Rings */
+        .data-ring-container {
+            position: absolute;
+            top: 30%;
+            left: 20%;
+            width: 120px;
+            height: 120px;
+            transition: all 0.5s ease;
+        }
+
+        .data-ring {
+            position: absolute;
+            border: 2px solid #12ABB0;
+            border-radius: 50%;
+            opacity: 0.3; /* INCREASED OPACITY */
+        }
+
+        .ring-1 {
+            width: 100px;
+            height: 100px;
+            animation: orbit1 20s infinite linear;
+        }
+
+        .ring-2 {
+            width: 70px;
+            height: 70px;
+            animation: orbit2 15s infinite linear reverse;
+        }
+
+        .ring-3 {
+            width: 40px;
+            height: 40px;
+            animation: orbit3 10s infinite linear;
+        }
+
+        .data-node {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #12ABB0;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Binary Matrix Rain */
+        .matrix-rain {
+            position: absolute;
+            width: 150px;
+            height: 200px;
+            bottom: 25%;
+            right: 15%;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .matrix-column {
+            position: absolute;
+            width: 14px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .matrix-digit {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            color: #12ABB0;
+            opacity: 0.25; /* INCREASED OPACITY */
+            margin-bottom: 2px;
+            animation: matrixFall 1.5s infinite linear;
+        }
+
+        /* Tech Pulse Waves */
+        .pulse-container {
+            position: absolute;
+            top: 20%;
+            right: 20%;
+            width: 80px;
+            height: 80px;
+            transition: all 0.5s ease;
+        }
+
+        .pulse-wave {
+            position: absolute;
+            border: 1px solid #12ABB0;
+            border-radius: 50%;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            animation: pulse 4s infinite;
+        }
+
+        .wave-2 {
+            animation-delay: 1s;
+        }
+
+        .wave-3 {
+            animation-delay: 2s;
+        }
+
+        /* Circuit Connection Lines */
+        .circuit-lines {
+            position: absolute;
+            width: 200px;
+            height: 150px;
+            bottom: 15%;
+            left: 10%;
+            transition: all 0.5s ease;
+        }
+
+        .circuit-line {
+            position: absolute;
+            background: #12ABB0;
+            opacity: 0.3; /* INCREASED OPACITY */
+        }
+
+        .line-horizontal {
+            width: 100%;
+            height: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .line-vertical {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .circuit-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #12ABB0;
+            border-radius: 50%;
+            opacity: 0.6; /* INCREASED OPACITY */
+            animation: dotPulse 2s infinite alternate;
+        }
+
+        /* Data Flow Path */
+        .data-flow {
+            position: absolute;
+            top: 40%;
+            left: 65%;
+            width: 120px;
+            height: 80px;
+            transition: all 0.5s ease;
+        }
+
+        .flow-path {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid transparent;
+            border-top-color: #12ABB0;
+            border-right-color: #12ABB0;
+            border-radius: 50%;
+            opacity: 0.4; /* INCREASED OPACITY */
+            animation: flowPath 8s infinite linear;
+        }
+
+        .flow-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #12ABB0;
+            border-radius: 50%;
+            opacity: 0.6; /* INCREASED OPACITY */
+            animation: flowMove 4s infinite linear;
+        }
+
+        /* Floating Tech Dots */
+        .floating-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .floating-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #12ABB0;
+            border-radius: 50%;
+            opacity: 0.3; /* INCREASED OPACITY */
+            animation: float 8s infinite ease-in-out;
+        }
+
+        /* Animation Keyframes */
+        @keyframes orbit1 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes orbit2 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        @keyframes orbit3 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes matrixFall {
+            0% { transform: translateY(-100%); opacity: 0; }
+            10% { opacity: 0.8; } /* INCREASED OPACITY */
+            90% { opacity: 0.8; } /* INCREASED OPACITY */
+            100% { transform: translateY(400%); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 0.7; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        @keyframes dotPulse {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(1.5); opacity: 0.8; }
+        }
+
+        @keyframes flowPath {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes flowMove {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(30px, 20px); }
+            50% { transform: translate(60px, 0); }
+            75% { transform: translate(30px, -20px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(20px, -20px); }
+            50% { transform: translate(-15px, 10px); }
+            75% { transform: translate(10px, 15px); }
+        }
+
+        /* === MODIFIED: NEWS BAR (RED) - UNCLICKABLE === */
+        .news-bar {
+            background: #ff0000;
+            height: 2.8rem;
+            color: white;
+            overflow: hidden;
+            position: relative;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            margin: 0 20px 30px;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: default;
+            pointer-events: none; /* MAKE COMPLETELY UNCLICKABLE */
+        }
+
+        .news-scroll {
+            position: absolute;
+            white-space: nowrap;
+            animation: scrollLeft 35s linear infinite;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: default;
+            pointer-events: none; /* MAKE COMPLETELY UNCLICKABLE */
+        }
+
+        .news-item {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            height: 100%;
+        }
+
+        .news-tag {
+            border: 1px solid white;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            margin-right: 8px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.1);
+            letter-spacing: 0.5px;
+            pointer-events: none;
+        }
+
+        .news-separator {
+            margin-left: 10px;
+            opacity: 0.4;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* FIXED CLOCK CONTAINER - EXTENDED FOR AM/PM */
+        .clock-container {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            padding: 32px 24px 24px 24px !important;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible !important;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* FIXED AM/PM - NOW VISIBLE */
+        .ampm-indicator {
+            position: absolute;
+            top: 10px;
+            right: 24px;
+            font-size: 12px;
+            color: #12ABB0;
+            text-shadow: 0 0 6px rgba(18, 171, 176, 0.5);
+            font-weight: 600;
+            background: linear-gradient(135deg, rgba(18, 171, 176, 0.25), rgba(18, 171, 176, 0.15));
+            padding: 3px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(18, 171, 176, 0.4);
+            z-index: 10;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+        
+        /* CAROUSEL ARROW STYLES */
+        .carousel-arrow {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+        }
+        
+        .carousel-container:hover .carousel-arrow {
+            opacity: 1;
+        }
+        
+        .carousel-arrow:hover {
+            background: rgba(255, 255, 255, 0.9) !important;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        /* CAROUSEL DOTS - GREEN COLOR */
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(203, 213, 225, 0.5);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .carousel-dot.active {
+            background-color: #10b981 !important;
+            width: 24px;
+            border-radius: 12px;
+            transform: scale(1.1);
+        }
+        
+        .carousel-dot:hover {
+            background-color: #34d399;
+        }
+        
+        /* INFINITE CAROUSEL */
+        .carousel-container {
+            overflow: hidden;
+            border-radius: 24px;
+            position: relative;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .carousel-slide {
+            flex-shrink: 0;
+            width: 100%;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        /* WIDER SELECTED SLIDE */
+        .carousel-slide.active {
+            transform: scale(1.02);
+            z-index: 5;
+        }
+        
+        .carousel-slide.active img {
+            box-shadow: 0 0 0 3px #12ABB0, 0 10px 30px rgba(18, 171, 176, 0.3);
+        }
+        
+        /* Category tag styles for carousel - SIMPLIFIED */
+        .carousel-tag {
+            background: rgba(18, 171, 176, 0.15);
+            color: #12ABB0;
+            border: 1px solid #12ABB0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        
+        /* CATEGORY SECTION - SEE ALL BUTTON AT BOTTOM */
+        .category-section {
+            position: relative;
+        }
+        
+        .see-all-button {
+            display: none;
+        }
+        
+        /* CATEGORY BACKGROUND COLORS - LIGHT COLORS */
+        .technology-bg {
+            background: #EAF2FF !important; /* Light sky blue */
+        }
+        
+        .science-bg {
+            background: #E8F7F1 !important; /* Soft mint green */
+        }
+        
+        .ai-bg {
+            background: #F5F3FF !important; /* Light purple */
+        }
+        
+        .cyber-bg {
+            background: #FEF2F2 !important; /* Light red */
+        }
+        
+        .future-bg {
+            background: #FFFBEB !important; /* Light orange */
+        }
+        
+        .reviews-bg {
+            background: #FDF2F8 !important; /* Light pink */
+        }
+        
+        /* Update text colors inside category sections for proper contrast */
+        .technology-bg h2,
+        .technology-bg h3,
+        .technology-bg h4,
+        .technology-bg p,
+        .technology-bg .text-gray-900,
+        .technology-bg .text-gray-700,
+        .technology-bg .text-gray-500,
+        .technology-bg .text-gray-600,
+        .technology-bg .text-gray-400,
+        .technology-bg .text-gray-800 {
+            color: #1f2937 !important;
+        }
+        
+        .science-bg h2,
+        .science-bg h3,
+        .science-bg h4,
+        .science-bg p,
+        .science-bg .text-gray-900,
+        .science-bg .text-gray-700,
+        .science-bg .text-gray-500,
+        .science-bg .text-gray-600,
+        .science-bg .text-gray-400,
+        .science-bg .text-gray-800 {
+            color: #1f2937 !important;
+        }
+        
+        /* MODIFIED: TAGS WITH SVG ICONS - GREEN THEME */
+        .tag-analysis,
+        .tag-breaking,
+        .tag-deep-dive,
+        .tag {
+            background: transparent !important;
+            color: #12ABB0 !important;
+            border: 1.5px solid #12ABB0 !important;
+            padding: 4px 12px 4px 8px; /* Added left padding for icon */
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* SVG icons for tags */
+        .tag-svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        /* ====== FIXED: SELECTED ARTICLE CARD STYLES ====== */
+        /* This will override ALL other styles when card is selected */
+        .article-card.selected {
+            background: linear-gradient(135deg, #12ABB0, #0d8a8e) !important;
+            color: white !important;
+            transform: scale(1.02);
+        }
+
+        /* Force ALL text inside selected cards to be white */
+        .article-card.selected *:not(.read-full-story-btn):not(.see-all-category-btn) {
+            color: white !important;
+        }
+
+        /* Force specific text classes to be white */
+        .article-card.selected .text-gray-500,
+        .article-card.selected .text-gray-600,
+        .article-card.selected .text-gray-700,
+        .article-card.selected .text-gray-800,
+        .article-card.selected .text-gray-900,
+        .article-card.selected .text-sm,
+        .article-card.selected .text-xs,
+        .article-card.selected .text-base,
+        .article-card.selected h3,
+        .article-card.selected h4,
+        .article-card.selected p {
+            color: white !important;
+        }
+
+        /* Force tags to be white in selected cards */
+        .article-card.selected .tag,
+        .article-card.selected .tag-analysis,
+        .article-card.selected .tag-breaking,
+        .article-card.selected .tag-deep-dive {
+            background: rgba(255, 255, 255, 0.3) !important;
+            color: white !important;
+            border-color: white !important;
+        }
+
+        /* Force SVG icons to be white in selected cards */
+        .article-card.selected .tag-svg,
+        .article-card.selected svg:not(.read-full-story-btn svg) {
+            fill: white !important;
+            stroke: white !important;
+            color: white !important;
+        }
+
+        /* Fix for time icons in selected cards */
+        .article-card.selected svg.w-3.h-3 {
+            stroke: white !important;
+        }
+
+        /* Selected card buttons styling */
+        .article-card.selected .read-full-story-btn {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        }
+
+        .article-card.selected .see-all-category-btn {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        }
+
+        /* Unselected share buttons remain black */
+        .share-button {
+            background: rgba(0, 0, 0, 0.1) !important;
+            color: #333 !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .share-button svg {
+            color: #333 !important;
+        }
+        
+        @media (max-width: 768px) {
+            .clock-container {
+                padding: 28px 20px 20px 20px !important;
+                min-height: 120px;
+            }
+            
+            .ampm-indicator {
+                top: 8px;
+                right: 20px;
+                font-size: 11px;
+                padding: 2px 8px;
+            }
+            
+            .carousel-slide.active {
+                transform: scale(1.01);
+            }
+        }
+        
+        /* IMPROVED CLOCK DIGIT ANIMATION */
+        .clock-digit {
+            position: relative;
+            display: inline-block;
+            min-width: 40px;
+            height: 55px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(18, 171, 176, 0.15), rgba(18, 171, 176, 0.05));
+            border-radius: 8px;
+            margin: 0 2px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(18, 171, 176, 0.2);
+            box-shadow: 
+                0 3px 8px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            perspective: 120px;
+        }
+        
+        .clock-digit .digit {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 28px;
+            line-height: 55px;
+            color: white;
+            backface-visibility: hidden;
+            transform-origin: bottom;
+            font-weight: 600;
+        }
+        
+        .clock-digit .top,
+        .clock-digit .bottom {
+            height: 27.5px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .clock-digit .top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 27.5px;
+            line-height: 55px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, transparent 100%);
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .clock-digit .bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 27.5px;
+            line-height: 0;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .clock-digit .front {
+            transform: rotateX(0deg);
+            z-index: 2;
+        }
+        
+        .clock-digit .back {
+            transform: rotateX(-180deg);
+            z-index: 1;
+        }
+        
+        /* AWESOME FLIP ANIMATION */
+        .clock-digit.flipping .front {
+            animation: awesomeFlipFront 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        .clock-digit.flipping .back {
+            animation: awesomeFlipBack 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        @keyframes awesomeFlipFront {
+            0% {
+                transform: rotateX(0deg);
+                filter: brightness(1.2);
+            }
+            50% {
+                filter: brightness(0.8);
+            }
+            100% {
+                transform: rotateX(180deg);
+                filter: brightness(1);
+            }
+        }
+        
+        @keyframes awesomeFlipBack {
+            0% {
+                transform: rotateX(-180deg);
+                filter: brightness(0.8);
+            }
+            50% {
+                filter: brightness(1.2);
+            }
+            100% {
+                transform: rotateX(0deg);
+                filter: brightness(1);
+            }
+        }
+        
+        /* MILLISECONDS DIGIT IMPROVED ANIMATION */
+        .milliseconds-digit.flipping .front {
+            animation: awesomeFlipFrontMS 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        .milliseconds-digit.flipping .back {
+            animation: awesomeFlipBackMS 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        @keyframes awesomeFlipFrontMS {
+            0% {
+                transform: rotateX(0deg);
+                filter: brightness(1.3);
+            }
+            100% {
+                transform: rotateX(180deg);
+                filter: brightness(1);
+            }
+        }
+        
+        @keyframes awesomeFlipBackMS {
+            0% {
+                transform: rotateX(-180deg);
+                filter: brightness(0.7);
+            }
+            100% {
+                transform: rotateX(0deg);
+                filter: brightness(1);
+            }
+        }
+        
+        .clock-separator {
+            color: #12ABB0;
+            text-shadow: 0 0 8px rgba(18, 171, 176, 0.5);
+            animation: pulse 1.5s ease-in-out infinite;
+            margin: 0 4px;
+            font-weight: 600;
+            font-size: 28px;
+            line-height: 55px;
+            position: relative;
+        }
+        
+        /* MILLISECONDS */
+        .milliseconds-container {
+            margin-left: 15px;
+            padding-left: 15px;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .milliseconds-digit {
+            position: relative;
+            display: inline-block;
+            min-width: 25px;
+            height: 35px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(18, 171, 176, 0.2), rgba(18, 171, 176, 0.1));
+            border-radius: 6px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(18, 171, 176, 0.3);
+            box-shadow: 
+                0 2px 6px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            perspective: 100px;
+        }
+        
+        .milliseconds-digit .digit {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 16px;
+            line-height: 35px;
+            color: white;
+            backface-visibility: hidden;
+            transform-origin: bottom;
+            font-weight: 500;
+        }
+        
+        .milliseconds-digit .top,
+        .milliseconds-digit .bottom {
+            height: 17.5px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .milliseconds-digit .top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 17.5px;
+            line-height: 35px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, transparent 100%);
+            border-radius: 6px 6px 0 0;
+        }
+        
+        .milliseconds-digit .bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 17.5px;
+            line-height: 0;
+            border-radius: 0 0 6px 6px;
+        }
+        
+        .milliseconds-digit .front {
+            transform: rotateX(0deg);
+            z-index: 2;
+        }
+        
+        .milliseconds-digit .back {
+            transform: rotateX(-180deg);
+            z-index: 1;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.7;
+                text-shadow: 0 0 5px rgba(18, 171, 176, 0.3);
+            }
+            50% { 
+                opacity: 1;
+                text-shadow: 0 0 10px rgba(18, 171, 176, 0.6);
+            }
+        }
+        
+        /* GRADIENT TEXT & BORDERS */
+        .gradient-text {
+            background: linear-gradient(135deg, #12ABB0 0%, #0d8a8e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-border {
+            position: relative;
+            border-radius: 16px;
+        }
+        
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #12ABB0, #0d8a8e);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+        
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* READ FULL STORY BUTTON */
+        .read-full-story-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: linear-gradient(to right, #12ABB0, #0d8a8e);
+            color: white;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(18, 171, 176, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .read-full-story-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(18, 171, 176, 0.4);
+        }
+        
+        /* VIEW ALL ARTICLES BUTTON */
+        .view-all-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 24px;
+            background: linear-gradient(to right, #12ABB0, #0d8a8e);
+            color: white;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(18, 171, 176, 0.3);
+            border: none;
+            cursor: pointer;
+            margin: 1px auto;
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .view-all-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(to right, #0d8a8e, #12ABB0);
+            box-shadow: 0 8px 20px rgba(18, 171, 176, 0.4);
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #12ABB0, #0d8a8e);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(18, 171, 176, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(18, 171, 176, 0.6);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        /* MENU ANIMATIONS */
+        .header-menu-item {
+            position: relative;
+        }
+        
+        .header-menu-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #12ABB0, #0d8a8e);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .header-menu-item:hover::after {
+            width: 100%;
+        }
+        
+        /* IMPROVED MOBILE MENU */
+        @media (max-width: 768px) {
+            .clock-container {
+                padding: 24px 20px 20px 20px !important;
+                min-height: 120px;
+            }
+            
+            .clock-digit {
+                min-width: 28px;
+                height: 40px;
+            }
+            
+            .clock-digit .digit {
+                font-size: 20px;
+                line-height: 40px;
+            }
+            
+            .clock-digit .top,
+            .clock-digit .bottom {
+                height: 20px;
+            }
+            
+            .clock-digit .top {
+                line-height: 40px;
+            }
+            
+            .clock-separator {
+                font-size: 20px;
+                line-height: 40px;
+                margin: 0 3px;
+            }
+            
+            .milliseconds-container {
+                margin-left: 10px;
+                padding-left: 10px;
+                gap: 3px;
+            }
+            
+            .milliseconds-digit {
+                min-width: 18px;
+                height: 25px;
+            }
+            
+            .milliseconds-digit .digit {
+                font-size: 12px;
+                line-height: 25px;
+            }
+            
+            .milliseconds-digit .top,
+            .milliseconds-digit .bottom {
+                height: 12.5px;
+            }
+            
+            .ampm-indicator {
+                top: 8px;
+                right: 16px;
+                font-size: 11px;
+                padding: 2px 6px;
+            }
+
+            .news-bar {
+                margin: 0 15px 20px;
+                height: 2.5rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* DESKTOP CATEGORY LAYOUT */
+        @media (min-width: 1024px) {
+            .category-grid {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 2rem !important;
+            }
+        }
+        
+        /* CATEGORY CARDS */
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12), 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            height: 100%;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18), 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* FIX OVERFLOW */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* CLOCK VISIBILITY FIX */
+        #modernClock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: nowrap;
+        }
+        
+        /* FIX CLOCK TEXT ALIGNMENT */
+        .clock-layout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        
+       /* REDUCED PADDING FOR CATEGORY CARDS */
+.category-card-content {
+padding: 0.5rem 1rem; /* This sets top/bottom to 0.5rem and left/right to 1rem */
+}
+        
+        .category-secondary-card {
+            padding: 0.875rem;
+            align-items: center;
+        }
+        
+        /* FIX CAROUSEL IMAGE SQUARE */
+        .carousel-slide .aspect-square {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+        }
+        
+        .carousel-slide .aspect-square img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* ANIMATION FOR NOTIFICATIONS */
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-in-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translate(-50%, 10px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translate(-50%, 0); 
+            }
+        }
+        
+        /* FOCUS STYLES FOR ACCESSIBILITY */
+        :focus-visible {
+            outline: 2px solid #12ABB0;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+        
+        /* PRINT STYLES */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .article-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+        
+        /* SEE ALL BUTTON STYLING - FIXED TEAL COLOR */
+        .see-all-category-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 20px;
+            background: linear-gradient(to right, #12ABB0, #0d8a8e);
+            color: white;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(18, 171, 176, 0.3);
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .see-all-category-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(to right, #0d8a8e, #12ABB0);
+            box-shadow: 0 8px 20px rgba(18, 171, 176, 0.4);
+        }
+        
+        /* WAVE ANIMATION */
+        .wave-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -2;
+        }
+        
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(18, 171, 176, 0.05), transparent);
+            animation: wave 15s linear infinite;
+            opacity: 0.3;
+        }
+        
+        .wave:nth-child(1) {
+            animation-delay: 0s;
+            height: 80%;
+        }
+        
+        .wave:nth-child(2) {
+            animation-delay: -5s;
+            height: 70%;
+            opacity: 0.2;
+        }
+        
+        .wave:nth-child(3) {
+            animation-delay: -10s;
+            height: 90%;
+            opacity: 0.15;
+        }
+        
+        @keyframes wave {
+            0% {
+                transform: translateX(0) translateY(0);
+            }
+            50% {
+                transform: translateX(-25%) translateY(10px);
+            }
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        
+        /* GEOMETRIC PATTERN */
+        .geometric-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(18, 171, 176, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(18, 171, 176, 0.02) 0%, transparent 25%),
+                linear-gradient(45deg, transparent 49%, rgba(18, 171, 176, 0.02) 50%, transparent 51%),
+                linear-gradient(135deg, transparent 49%, rgba(18, 171, 176, 0.02) 50%, transparent 51%);
+            background-size: 300px 300px, 400px 400px, 100px 100px, 100px 100px;
+            opacity: 0.4;
+        }
+        
+        /* SQUARE IMAGES */
+        .square-image-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            overflow: hidden;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .thumbnail-square-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .square-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .square-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15), 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* SELECTED ARTICLE STYLES - FIXED FOR ALL CARDS */
+        .article-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Override category backgrounds when selected */
+        .article-card.selected .technology-bg,
+        .article-card.selected .science-bg,
+        .article-card.selected .ai-bg,
+        .article-card.selected .cyber-bg,
+        .article-card.selected .future-bg,
+        .article-card.selected .reviews-bg {
+            background: linear-gradient(135deg, #12ABB0, #0d8a8e) !important;
+        }
+        
+        .shadow-soft {
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08), 0 3px 10px rgba(0,0,0,0.06);
+        }
+        
+        .shadow-elevated {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12), 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .shadow-strong {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18), 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .gradient-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+        }
+        
+        /* ==== MODIFIED: BROWSE BY CATEGORY - COMPACT WITH ICONS AND THEME COLORS ==== */
+        .category-grid-item {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 0.75rem; /* Compact padding */
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            cursor: pointer;
+            min-height: 55px; /* Compact height */
+        }
+        
+        /* INDIVIDUAL CATEGORY COLORS */
+        .category-grid-item[data-target="technology"] {
+    border-color: #3789FF;
+    background: #EAF2FF;
+}
+.category-grid-item[data-target="technology"]:hover {
+    background: #D6E7FF;
+    border-color: #5A9CFF;
+}
+        
+        .category-grid-item[data-target="science"] {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .category-grid-item[data-target="science"]:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: #0da675;
+        }
+        
+        .category-grid-item[data-target="ai"] {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.05);
+        }
+        
+        .category-grid-item[data-target="ai"]:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: #7c3aed;
+        }
+        
+        .category-grid-item[data-target="cyber"] {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.05);
+        }
+        
+        .category-grid-item[data-target="cyber"]:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #dc2626;
+        }
+        
+        .category-grid-item[data-target="future"] {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.05);
+        }
+        
+        .category-grid-item[data-target="future"]:hover {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: #d97706;
+        }
+        
+        .category-grid-item[data-target="reviews"] {
+            border-color: #ec4899;
+            background: rgba(236, 72, 153, 0.05);
+        }
+        
+        .category-grid-item[data-target="reviews"]:hover {
+            background: rgba(236, 72, 153, 0.1);
+            border-color: #db2777;
+        }
+        
+        .category-grid-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* CATEGORY ICONS */
+        .category-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .category-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        /* SET ICON COLORS TO MATCH CATEGORIES */
+        .category-grid-item[data-target="technology"] .category-icon svg {
+            color: #3789FF;
+        }
+        
+        .category-grid-item[data-target="science"] .category-icon svg {
+            color: #10b981;
+        }
+        
+        .category-grid-item[data-target="ai"] .category-icon svg {
+            color: #8b5cf6;
+        }
+        
+        .category-grid-item[data-target="cyber"] .category-icon svg {
+            color: #ef4444;
+        }
+        
+        .category-grid-item[data-target="future"] .category-icon svg {
+            color: #f59e0b;
+        }
+        
+        .category-grid-item[data-target="reviews"] .category-icon svg {
+            color: #ec4899;
+        }
+        
+        .category-grid-item h4 {
+            font-weight: 600;
+            color: #1f2937;
+            margin: 0;
+            font-size: 13px; /* Compact font */
+            line-height: 1.2;
+        }
+        
+        /* REMOVED CATEGORY DESCRIPTION */
+        .category-grid-item p {
+            display: none; /* Remove descriptions */
+        }
+        
+        /* ==== MODIFIED: HEADER STYLES ==== */
+        /* Removed duplicate logo from header row */
+        
+        /* ==== MODIFIED: HERO SECTION LOGO - BIGGER AND BOLDER ==== */
+        .hero-logo {
+            font-size: 3.5rem; /* Much larger */
+            font-weight: 800; /* Much bolder */
+            line-height: 0.9; /* Minimal line gap */
+            letter-spacing: -0.5px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        /* ==== RESPONSIVE ADJUSTMENTS ==== */
+        @media (max-width: 768px) {
+            /* CATEGORY GRID - 2 COLUMNS ON MOBILE */
+            #categoryGrid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+            
+            .category-grid-item {
+                padding: 0.6rem 0.5rem;
+                min-height: 50px;
+                gap: 8px;
+            }
+            
+            .category-grid-item h4 {
+                font-size: 12px; /* Even smaller on mobile */
+            }
+            
+            .category-icon {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .category-icon svg {
+                width: 16px;
+                height: 16px;
+            }
+            
+            /* HERO LOGO - ADJUST FOR MOBILE */
+            .hero-logo {
+                font-size: 2.5rem;
+                line-height: 0.85;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            /* DESKTOP - 3 COLUMNS */
+            #categoryGrid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 10px !important;
+            }
+            
+            .hero-logo {
+                font-size: 4rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-logo {
+                font-size: 4.5rem;
+            }
+        }
+        
+        /* ====== MOBILE PADDING FIX: 0.5rem for all sections except footer ====== */
+
+@media (max-width: 768px) {
+    /* Apply 0.5rem padding to ALL main containers */
+    .max-w-7xl.mx-auto,
+    .max-w-4xl.mx-auto {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    /* Hero section */
+    section.relative.overflow-hidden .max-w-7xl.mx-auto {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    /* Carousel section */
+    section.mb-12.sm\:mb-16 .max-w-7xl.mx-auto.px-4.sm\:px-6 {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    /* Breaking News Bar container */
+    .max-w-4xl.mx-auto.mb-6 {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    /* Clock section */
+    section.max-w-4xl.mx-auto.px-4.sm\:px-6 {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    /* Featured articles */
+    section.max-w-7xl.mx-auto.px-4.sm\:px-6.mb-16.sm\:mb-20 {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    /* Browse by category */
+    section.max-w-7xl.mx-auto.px-4.sm\:px-6.mb-12 {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    /* Category sections */
+    #categorySections .max-w-7xl.mx-auto.px-4.sm\:px-6 {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    /* Last week's popular */
+    section.max-w-7xl.mx-auto.px-4.sm\:px-6.mb-16.sm\:mb-20:last-of-type {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    /* BREAKING NEWS BAR - Fix margins and make it match 0.5rem padding */
+    .news-bar {
+        margin: 0 0rem 20px 0rem !important;
+        border-radius: 8px;
+        width: 100%;
+    }
+    
+    /* Keep carousel rounded corners */
+    .carousel-container {
+        overflow: hidden;
+        border-radius: 16px !important;
+    }
+    
+    /* Adjust grid gaps for 0.5rem spacing */
+    .grid.gap-6 {
+        gap: 1rem;
+    }
+    
+    #categoryGrid {
+        gap: 0.5rem !important;
+    }
+    
+    .category-grid-item {
+        padding: 0.5rem;
+    }
+    
+    /* Fix for news scroll to ensure it's visible */
+    .news-scroll {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+/* EXCEPT FOOTER - Keep footer padding as is */
+@media (max-width: 768px) {
+    footer.bg-gray-900 .max-w-7xl.mx-auto.px-4.sm\:px-6 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+/* Keep desktop padding normal */
+@media (min-width: 769px) {
+    .max-w-7xl.mx-auto,
+    .max-w-4xl.mx-auto {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+    
+    /* Restore news bar margin on desktop */
+    .news-bar {
+        margin: 0 20px 30px !important;
+    }
+}
+
+/* ====== FIX FOR CLOCK SECTION GAPS ====== */
+section[data-section="clock"] {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.clock-container {
+    margin-top: 0 !important;
+    margin-bottom: 1.5rem !important;
+}
+
+/* ====== FIX FOR CATEGORY SECTIONS VISIBILITY ====== */
+#categorySections {
+    min-height: auto !important;
+}
+
+#categorySections .category-section {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* ====== GLOBE ICON FOR TIMESTAMP - BIGGER (13px instead of 12px) ====== */
+.timestamp-globe {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #6b7280;
+    font-size: 0.75rem;
+}
+
+.timestamp-globe svg {
+    width: 13px; /* Increased from 12px to 13px */
+    height: 13px; /* Increased from 12px to 13px */
+    opacity: 0.7;
+}
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+    
+    <!-- MODIFIED: Header with only menu icon on left -->
+    
+<header class="bg-white/95 backdrop-blur-sm shadow-soft sticky top-0 z-50 relative">
+  <div class="max-w-7xl mx-auto px-0 sm:px-0 py-0">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+    <!-- MODIFIED: Compact Menu Card - Now appears from left -->
+    <div class="menu-card" id="menuCard">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button class="menu-close" id="menuClose" aria-label="Close menu">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <ul class="menu-list">
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    Home
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    Community
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M4 20h4l10.6-10.6a3 3 0 1 0-4.2-4.2L4 16v4z"/>
+                        <line x1="13.5" y1="6.5" x2="17.5" y2="10.5"/>
+                    </svg>
+                    Submit News
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    About Us
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    Contact
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Backdrop for menu -->
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- MODIFIED: Hero Section with BIGGER LOGO in 2 lines -->
+    <section class="relative overflow-hidden section-placeholder section-loaded" data-section="hero">
+        <!-- Animated Tech Visuals in Background -->
+        <div class="tech-visuals">
+            <!-- Orbiting Data Rings -->
+            <div class="data-ring-container" id="dataRings">
+                <div class="data-ring ring-1"></div>
+                <div class="data-ring ring-2"></div>
+                <div class="data-ring ring-3"></div>
+                <div class="data-node"></div>
+            </div>
+            <!-- Binary Matrix Rain -->
+            <div class="matrix-rain" id="matrixRain"></div>
+            <!-- Tech Pulse Waves -->
+            <div class="pulse-container" id="pulseWaves">
+                <div class="pulse-wave wave-1"></div>
+                <div class="pulse-wave wave-2"></div>
+                <div class="pulse-wave wave-3"></div>
+            </div>
+            <!-- Circuit Connection Lines -->
+            <div class="circuit-lines" id="circuitLines">
+                <div class="circuit-line line-horizontal"></div>
+                <div class="circuit-line line-vertical"></div>
+                <div class="circuit-dot" style="top: 25%; left: 25%;"></div>
+                <div class="circuit-dot" style="top: 25%; left: 75%;"></div>
+                <div class="circuit-dot" style="top: 75%; left: 25%;"></div>
+                <div class="circuit-dot" style="top: 75%; left: 75%;"></div>
+                <div class="circuit-dot" style="top: 50%; left: 50%;"></div>
+            </div>
+            <!-- Data Flow Path -->
+            <div class="data-flow" id="dataFlow">
+                <div class="flow-path"></div>
+                <div class="flow-particle"></div>
+            </div>
+            <!-- Floating Tech Dots -->
+            <div class="floating-dots" id="floatingDots"></div>
+        </div>
+        
+        <div class="wave-background">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        <div class="geometric-pattern"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
+            <!-- MODIFIED: BIGGER LOGO in 2 lines -->
+            <div class="mb-10">
+                <a href="#" class="hero-logo inline-block font-bold tracking-tight">
+                    <span class="gradient-text block">TechTonic</span>
+                    <span class="text-gray-800 block">Times</span>
+                </a>
+            </div>
+            
+            <h1 class="text-3xl sm:text-4xl md:text-[42px] font-bold text-gray-900 leading-tight mb-4 sm:mb-5 tracking-tight">
+                Where Technology Meets<br>
+                <span class="gradient-text">Tomorrow's Truth</span>
+            </h1>
+            <p class="text-base sm:text-[17px] text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                Precise reporting on the innovations reshaping our world. Curated insights for the curious mind.
+            </p>
+        </div>
+    </section>
+    
+    <!-- CHANGE 1: Viewport-based lazy loading - Empty placeholder -->
+    <section class="mb-12 sm:mb-16 section-placeholder" data-section="trending" data-loaded="false">
+        <!-- Content will be loaded when this section enters viewport -->
+    </section>
+
+    <!-- CHANGE 1: Viewport-based lazy loading - Empty placeholder -->
+    <div class="max-w-4xl mx-auto mb-6 section-placeholder" data-section="news-bar" data-loaded="false">
+        <!-- Content will be loaded when this section enters viewport -->
+    </div>
+    
+    <!-- CHANGE 1: Viewport-based lazy loading - Empty placeholder -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 mb-0 section-placeholder" data-section="clock" data-loaded="false">
+        <!-- Content will be loaded when this section enters viewport -->
+    </section>
+
+    <!-- CHANGE 1: Viewport-based lazy loading - Empty placeholder -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20 section-placeholder" data-section="featured" data-loaded="false">
+        <!-- Content will be loaded when this section enters viewport -->
+    </section>
+    
+    <!-- CHANGE 1: Viewport-based lazy loading - Empty placeholder -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-12 section-placeholder" data-section="categories" data-loaded="false">
+        <!-- Content will be loaded when this section enters viewport -->
+    </section>
+    
+    <!-- CHANGE 1: Viewport-based lazy loading - Empty placeholder -->
+    <div id="categorySections" class="space-y-12 sm:space-y-16 mb-16 sm:mb-20">
+        <!-- Content will be loaded when sections enter viewport -->
+    </div>
+    
+    <!-- CHANGE 1: Viewport-based lazy loading - Empty placeholder -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20 section-placeholder" data-section="popular" data-loaded="false">
+        <!-- Content will be loaded when this section enters viewport -->
+    </section>
+    
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+            <div class="grid md:grid-cols-4 gap-8 sm:gap-12">
+                <div class="md:col-span-2">
+                    <a href="#" class="text-2xl font-bold tracking-tight text-white">
+                        <span class="gradient-text">TechTonic</span><span class="text-white"> Times</span>
+                    </a>
+                    <p class="mt-4 text-sm sm:text-[15px] leading-relaxed max-w-md">
+                        Your trusted source for science and technology news. We deliver precise, thoughtful reporting on the innovations that shape tomorrow.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-4">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-[#12ABB0] transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-[#12ABB0] transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-[#12ABB0] transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-[#12ABB0] transition-colors">Advertise</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-4">Legal</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-[#12ABB0] transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-[#12ABB0] transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-[#12ABB0] transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2026 TechTonic Times. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ====== ORIGINAL TIMESTAMP FUNCTION ======
+        function formatTimestamp(articleTime) {
+            const now = new Date();
+            const diffMs = now - articleTime;
+
+            if (diffMs < 0) return "Just Now";
+
+            const seconds = Math.floor(diffMs / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+            const weeks = Math.floor(days / 7);
+            const months = Math.floor(days / 30);
+            const years = Math.floor(days / 365);
+
+            if (seconds < 60) return "Just Now";
+            if (minutes === 1) return "1 minute";
+            if (minutes < 60) return `${minutes} minutes`;
+            if (hours === 1) return "1 hour";
+            if (hours < 24) return `${hours} hours`;
+            if (days === 1) return "1 day";
+            if (days < 7) return `${days} days`;
+            if (weeks === 1) return "1 week";
+            if (weeks < 4) return `${weeks} weeks`;
+            if (months === 1) return "1 month";
+            if (months < 12) return `${months} months`;
+            if (years === 1) return "1 year";
+
+            const day = String(articleTime.getDate()).padStart(2, "0");
+            const month = articleTime.toLocaleString("en-US", { month: "short" });
+            const year = articleTime.getFullYear();
+
+            return year === now.getFullYear()
+                ? `${day} ${month}`
+                : `${day} ${month}, ${year}`;
+        }
+
+        // ====== ARTICLE DATA WITH YOUR EXACT TIMESTAMPS ======
+        const articlesData = [
+            {
+                title: "OpenAI Launches GPT-5 with Advanced Reasoning",
+                category: "AI",
+                description: "New AI model demonstrates human-like reasoning capabilities across multiple domains.",
+                author: "Dr. Sarah Chen",
+                tag: "Breaking",
+                timestamp: new Date("2026-01-23T10:29:45")
+            },
+            {
+                title: "Quantum Computer Breaks Encryption Record",
+                category: "Tech",
+                description: "Breakthrough quantum processor solves complex encryption in record time.",
+                author: "Prof. James Liu",
+                tag: "Analysis",
+                timestamp: new Date("2026-01-23T10:28:00")
+            },
+            {
+                title: "Water Discovered on Mars Moon Phobos",
+                category: "Science",
+                description: "New probe data confirms water ice deposits on Martian moon.",
+                author: "Dr. Elena Rodriguez",
+                tag: "Breaking",
+                timestamp: new Date("2026-01-23T09:30:00")
+            },
+            {
+                title: "Major Cybersecurity Breach Affects Millions",
+                category: "Security",
+                description: "Zero-day vulnerability exploited across healthcare systems.",
+                author: "Security Team",
+                tag: "Breaking",
+                timestamp: new Date("2026-01-22T10:30:00")
+            },
+            {
+                title: "Electric Vehicle Market Hits 50% Penetration",
+                category: "Auto",
+                description: "EV sales surpass traditional vehicles for the first time.",
+                author: "Mike Johnson",
+                tag: "News",
+                timestamp: new Date("2026-01-18T10:30:00")
+            },
+            {
+                title: "New Cancer Treatment Shows 95% Success Rate",
+                category: "Health",
+                description: "Breakthrough immunotherapy treatment passes Phase 3 trials.",
+                author: "Dr. Lisa Monroe",
+                tag: "Analysis",
+                timestamp: new Date("2026-01-02T10:30:00")
+            },
+            {
+                title: "Webb Telescope Discovers Ancient Galaxy",
+                category: "Space",
+                description: "Oldest known galaxy discovered, formed just 300 million years after Big Bang.",
+                author: "Neil Crawford",
+                tag: "Science",
+                timestamp: new Date("2025-12-15T10:30:00")
+            },
+            {
+                title: "Stock Market Hits All-Time Record High",
+                category: "Finance",
+                description: "Tech stocks lead market surge to unprecedented levels.",
+                author: "Mark Wilson",
+                tag: "News",
+                timestamp: new Date("2023-11-23T14:45:00")
+            },
+            {
+                title: "Next-Gen Smartphones Feature Holographic Displays",
+                category: "Mobile",
+                description: "Upcoming devices will project 3D holograms without glasses.",
+                author: "Tech Review",
+                tag: "Future",
+                timestamp: new Date("2026-01-23T11:00:00")
+            },
+            {
+                title: "Global Climate Agreement Reached at Summit",
+                category: "Environment",
+                description: "193 countries agree on aggressive carbon reduction targets.",
+                author: "Climate Team",
+                tag: "Breaking",
+                timestamp: new Date("2026-01-23T10:00:00")
+            }
+        ];
+
+        // ====== ADDITIONAL ARTICLE DATA FOR OTHER SECTIONS ======
+        const trendingStories = [
+            { 
+                image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=800&fit=crop&crop=center', 
+                title: 'OpenAI Unveils GPT-5: A New Era of Artificial General Intelligence',
+                tag: 'Breaking',
+                excerpt: 'OpenAI has officially announced GPT-5, their most advanced AI model yet.',
+                readTime: '5 min',
+                link: 'https://example.com/openai-gpt5',
+                timestamp: new Date("2026-01-23T10:29:45")
+            },
+            { 
+                image: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=800&h=800&fit=crop&crop=center', 
+                title: 'NASA Confirms Discovery of Organic Molecules on Europa',
+                tag: 'Analysis',
+                excerpt: 'Latest data reveals complex organic molecules in Europa\'s subsurface ocean.',
+                readTime: '7 min',
+                link: 'https://example.com/nasa-europa',
+                timestamp: new Date("2026-01-23T10:28:00")
+            },
+            { 
+                image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=800&fit=crop&crop=center', 
+                title: 'Quantum Supremacy Achieved: IBM\'s 1000-Qubit Processor',
+                tag: 'Breaking',
+                excerpt: 'IBM announces breakthrough quantum processor solving complex problems.',
+                readTime: '9 min',
+                link: 'https://example.com/ibm-quantum',
+                timestamp: new Date("2026-01-23T09:30:00")
+            },
+            { 
+                image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&h=800&fit=crop&crop=center', 
+                title: 'Major Cybersecurity Breach Affects 30 Million User Accounts',
+                tag: 'Breaking',
+                excerpt: 'Zero-day vulnerability exposes sensitive data across multiple tech companies.',
+                readTime: '4 min',
+                link: 'https://example.com/cybersecurity-breach',
+                timestamp: new Date("2026-01-22T10:30:00")
+            }
+        ];
+
+        const featuredArticles = [
+            { 
+                image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop&crop=center', 
+                title: 'Humanoid Robots Revolutionize Manufacturing Industry',
+                author: 'Sarah Chen',
+                timestamp: new Date("2026-01-23T10:29:45"),
+                tag: 'Analysis',
+                excerpt: 'Boston Dynamics and Tesla showcase humanoid robots performing complex assembly tasks.',
+                readTime: '6 min',
+                wordCount: 1200
+            },
+            { 
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=400&fit=crop&crop=center', 
+                title: 'Fusion Energy Milestone: 30 Seconds of Sustained Reaction',
+                author: 'Marcus Webb',
+                timestamp: new Date("2026-01-23T10:28:00"),
+                tag: 'Breaking',
+                excerpt: 'ITER project achieves longest sustained fusion reaction to date.',
+                readTime: '8 min',
+                wordCount: 1600
+            },
+            { 
+                image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=400&fit=crop&crop=center', 
+                title: 'Apple AR Glasses Enter Production Phase',
+                author: 'Elena Rodriguez',
+                timestamp: new Date("2026-01-23T09:30:00"),
+                tag: 'Breaking',
+                excerpt: 'Apple\'s long-rumored AR glasses reportedly entering mass production.',
+                readTime: '5 min',
+                wordCount: 1000
+            },
+            { 
+                image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=center', 
+                title: 'AI Models Accurately Predict Extreme Weather Events',
+                author: 'Dr. James Liu',
+                timestamp: new Date("2026-01-22T10:30:00"),
+                tag: 'Analysis',
+                excerpt: 'New machine learning algorithms can predict hurricanes and floods with 94% accuracy.',
+                readTime: '7 min',
+                wordCount: 1400
+            }
+        ];
+
+        // ====== RESTORED ALL 6 CATEGORIES ======
+        const categories = [
+            { 
+                id: 'technology', 
+                name: 'Technology & Innovation', 
+                intro: 'Latest hardware, software, and digital innovation news',
+                bgClass: 'technology-bg',
+                articles: [
+                    { 
+                        image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Apple Vision Pro 2: New Features Leaked', 
+                        excerpt: 'Leaked documents reveal Vision Pro 2 will feature neural interface controls, improved display resolution, and longer battery life.', 
+                        author: 'Michael Torres', 
+                        timestamp: new Date("2026-01-23T10:29:45"),
+                        tag: 'Analysis',
+                        readTime: '5 min',
+                        wordCount: 1000
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Tesla Full Self-Driving V13 Update', 
+                        desc: 'New update reduces intervention rates by 40% in complex urban environments.', 
+                        author: 'Amy Foster', 
+                        timestamp: new Date("2026-01-23T10:28:00"),
+                        readTime: '4 min',
+                        wordCount: 800
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Microsoft Surface Pro 11 with Neural Processing', 
+                        desc: 'First Windows laptop with dedicated AI processor for on-device machine learning.', 
+                        author: 'David Park', 
+                        timestamp: new Date("2026-01-23T09:30:00"),
+                        readTime: '6 min',
+                        wordCount: 1200
+                    }
+                ]
+            },
+            { 
+                id: 'science', 
+                name: 'Science & Research', 
+                intro: 'Breakthrough discoveries and scientific advancements',
+                bgClass: 'science-bg',
+                articles: [
+                    { 
+                        image: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400&h=400&fit=crop&crop=center', 
+                        title: 'CRISPR 3.0 Eliminates Genetic Diseases in Primates', 
+                        excerpt: 'New CRISPR variant achieves 99.7% accuracy in gene editing, successfully curing Huntington\'s disease in non-human primates.', 
+                        author: 'Dr. Lisa Monroe', 
+                        timestamp: new Date("2026-01-22T10:30:00"),
+                        tag: 'Breaking',
+                        readTime: '7 min',
+                        wordCount: 1400
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Webb Telescope Finds Water on Rocky Exoplanet', 
+                        desc: 'K2-18b shows signs of liquid water oceans and carbon-bearing molecules.', 
+                        author: 'Neil Crawford', 
+                        timestamp: new Date("2026-01-18T10:30:00"),
+                        readTime: '5 min',
+                        wordCount: 1000
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Room-Temperature Superconductivity Confirmed', 
+                        desc: 'MIT team replicates results using new carbonaceous sulfur hydride material.', 
+                        author: 'Prof. Anna Klein', 
+                        timestamp: new Date("2026-01-02T10:30:00"),
+                        readTime: '8 min',
+                        wordCount: 1600
+                    }
+                ]
+            },
+            { 
+                id: 'ai', 
+                name: 'AI & Data', 
+                intro: 'Artificial intelligence, machine learning, and data science',
+                bgClass: 'ai-bg',
+                articles: [
+                    { 
+                        image: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Google Gemini Ultra Outperforms GPT-4 in Reasoning Tests', 
+                        excerpt: 'Google\'s latest AI model achieves 92% on MMLU benchmark, setting new standard for AI reasoning capabilities.', 
+                        author: 'Dr. Alex Chen', 
+                        timestamp: new Date("2025-12-15T10:30:00"),
+                        tag: 'Breaking',
+                        readTime: '6 min',
+                        wordCount: 1200
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=400&fit=crop&crop=center', 
+                        title: 'AI Detects Early-Stage Cancer with 98% Accuracy', 
+                        desc: 'New deep learning model analyzes medical scans to detect cancer months before traditional methods.', 
+                        author: 'Dr. Maria Rodriguez', 
+                        timestamp: new Date("2023-11-23T14:45:00"),
+                        readTime: '5 min',
+                        wordCount: 1000
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Meta Releases Open Source LLM with 1 Trillion Parameters', 
+                        desc: 'Massive open-source language model available for research and commercial use.', 
+                        author: 'Sam Wilson', 
+                        timestamp: new Date("2026-01-23T11:00:00"),
+                        readTime: '7 min',
+                        wordCount: 1400
+                    }
+                ]
+            },
+            { 
+                id: 'cyber', 
+                name: 'Cyber World', 
+                intro: 'Cybersecurity, privacy, and digital threats',
+                bgClass: 'cyber-bg',
+                articles: [
+                    { 
+                        image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Major Ransomware Attack Cripples Hospital Networks Worldwide', 
+                        excerpt: 'Coordinated attack targets healthcare systems, demanding $50 million in cryptocurrency.', 
+                        author: 'Security Team', 
+                        timestamp: new Date("2026-01-22T10:30:00"),
+                        tag: 'Breaking',
+                        readTime: '4 min',
+                        wordCount: 800
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&h=400&fit=crop&crop=center', 
+                        title: 'New Zero-Day Vulnerability in Chrome Affects 2 Billion Users', 
+                        desc: 'Critical security flaw allows remote code execution, patch released urgently.', 
+                        author: 'Kevin Mitnick', 
+                        timestamp: new Date("2026-01-18T10:30:00"),
+                        readTime: '3 min',
+                        wordCount: 600
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Quantum-Resistant Encryption Standard Approved by NIST', 
+                        desc: 'New encryption algorithms designed to withstand quantum computing attacks.', 
+                        author: 'Dr. Emily White', 
+                        timestamp: new Date("2026-01-02T10:30:00"),
+                        readTime: '6 min',
+                        wordCount: 1200
+                    }
+                ]
+            },
+            { 
+                id: 'future', 
+                name: 'Future Tech', 
+                intro: 'Emerging technologies and futuristic innovations',
+                bgClass: 'future-bg',
+                articles: [
+                    { 
+                        image: 'https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=400&h=400&fit=crop&crop=center', 
+                        title: 'First Commercial Space Hotel Announces 2026 Opening', 
+                        excerpt: 'Orbital Assembly Corporation reveals plans for luxury space hotel with artificial gravity.', 
+                        author: 'Elon Musk', 
+                        timestamp: new Date("2026-01-23T10:00:00"),
+                        tag: 'Breaking',
+                        readTime: '8 min',
+                        wordCount: 1600
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Neuralink Implant Allows Paralysed Patient to Control Computer', 
+                        desc: 'Breakthrough brain-computer interface enables thought-controlled typing at 90 words per minute.', 
+                        author: 'Dr. Samantha Cruz', 
+                        timestamp: new Date("2026-01-18T10:30:00"),
+                        readTime: '7 min',
+                        wordCount: 1400
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Flying Cars Receive FAA Certification for Urban Air Mobility', 
+                        desc: 'First electric vertical takeoff and landing vehicles approved for commercial operations.', 
+                        author: 'Mark Johnson', 
+                        timestamp: new Date("2026-01-02T10:30:00"),
+                        readTime: '5 min',
+                        wordCount: 1000
+                    }
+                ]
+            },
+            { 
+                id: 'reviews', 
+                name: 'Reviews', 
+                intro: 'In-depth analysis of gadgets, software, and tech services',
+                bgClass: 'reviews-bg',
+                articles: [
+                    { 
+                        image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Samsung Galaxy Z Fold 6 Review: The Ultimate Productivity Device', 
+                        excerpt: 'After two weeks of testing, we determine if the latest foldable justifies its $1,800 price tag.', 
+                        author: 'Tech Review Team', 
+                        timestamp: new Date("2025-12-15T10:30:00"),
+                        tag: 'Analysis',
+                        readTime: '9 min',
+                        wordCount: 1800
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Microsoft Copilot Pro: Is It Worth $20/Month?', 
+                        desc: 'Comprehensive review of Microsoft\'s AI assistant across Word, Excel, PowerPoint, and Outlook.', 
+                        author: 'Lisa Wang', 
+                        timestamp: new Date("2023-11-23T14:45:00"),
+                        readTime: '6 min',
+                        wordCount: 1200
+                    },
+                    { 
+                        image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop&crop=center', 
+                        title: 'Apple MacBook Pro M3 Max Review: Performance Powerhouse', 
+                        desc: 'Testing the limits of Apple\'s most powerful laptop for creative professionals.', 
+                        author: 'David Miller', 
+                        timestamp: new Date("2026-01-23T11:00:00"),
+                        readTime: '8 min',
+                        wordCount: 1600
+                    }
+                ]
+            }
+        ];
+
+        // ========== CHANGE 3: SMOOTH IMAGE LOADING HANDLER ==========
+        function handleImageLoad(img) {
+            img.classList.add('loaded');
+        }
+
+        // ========== MENU FUNCTIONALITY ==========
+        const menuToggle = document.getElementById('menuToggle');
+        const menuCard = document.getElementById('menuCard');
+        const menuClose = document.getElementById('menuClose');
+        const backdrop = document.getElementById('backdrop');
+
+        function openMenu() {
+            menuCard.classList.add('open');
+            backdrop.classList.add('visible');
+            menuToggle.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            menuCard.classList.remove('open');
+            backdrop.classList.remove('visible');
+            menuToggle.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', () => {
+            menuCard.classList.contains('open') ? closeMenu() : openMenu();
+        });
+
+        menuClose.addEventListener('click', closeMenu);
+        backdrop.addEventListener('click', closeMenu);
+
+        // Close menu when clicking on menu links
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // ========== CHANGE 1: VIEWPORT-BASED LAZY LOADING ==========
+        function initLazyLoading() {
+            const sections = document.querySelectorAll('.section-placeholder[data-loaded="false"]');
+            
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.target.dataset.loaded === "false") {
+                        loadSectionContent(entry.target);
+                        entry.target.dataset.loaded = "true";
+                    }
+                });
+            }, { 
+                root: null,
+                rootMargin: '50px 0px 50px 0px', // Load 50px before section enters viewport
+                threshold: 0.1
+            });
+            
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+        }
+
+        function loadSectionContent(section) {
+            const sectionId = section.dataset.section;
+            
+            switch(sectionId) {
+                case 'trending':
+                    loadTrendingSection(section);
+                    break;
+                case 'news-bar':
+                    loadNewsBarSection(section);
+                    break;
+                case 'clock':
+                    loadClockSection(section);
+                    break;
+                case 'featured':
+                    loadFeaturedSection(section);
+                    break;
+                case 'categories':
+                    loadCategoriesSection(section);
+                    break;
+                case 'popular':
+                    loadPopularSection(section);
+                    break;
+            }
+            
+            // Add loaded class for animation
+            setTimeout(() => {
+                section.classList.add('section-loaded');
+                section.style.minHeight = 'auto'; // Remove placeholder height
+            }, 100);
+        }
+
+        // ========== TECH VISUALS ==========
+        function createMatrixRain() {
+            const matrixRain = document.getElementById('matrixRain');
+            const columnCount = 8;
+            for (let c = 0; c < columnCount; c++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = `${c * 18}px`;
+                const digitCount = 15;
+                for (let d = 0; d < digitCount; d++) {
+                    const digit = document.createElement('div');
+                    digit.className = 'matrix-digit';
+                    digit.textContent = Math.random() > 0.5 ? '1' : '0';
+                    digit.style.animationDelay = `${Math.random() * 2}s`;
+                    digit.style.animationDuration = `${1 + Math.random() * 2}s`;
+                    digit.style.opacity = `${0.15 + Math.random() * 0.3}`;
+                    column.appendChild(digit);
+                }
+                matrixRain.appendChild(column);
+            }
+        }
+        
+        function createFloatingDots() {
+            const floatingDots = document.getElementById('floatingDots');
+            const dotCount = 20;
+            for (let i = 0; i < dotCount; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'floating-dot';
+                dot.style.left = `${Math.random() * 100}%`;
+                dot.style.top = `${Math.random() * 100}%`;
+                dot.style.animationDelay = `${Math.random() * 5}s`;
+                dot.style.animationDuration = `${5 + Math.random() * 10}s`;
+                floatingDots.appendChild(dot);
+            }
+        }
+
+        // ========== SIMPLIFIED ARTICLE CARD SELECTION ==========
+        function setupCardSelection() {
+            // Add click handlers to ALL article cards in the entire page
+            document.querySelectorAll('.article-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Don't trigger if clicking on buttons inside the card
+                    if (e.target.closest('.read-full-story-btn') || 
+                        e.target.closest('.share-button') ||
+                        e.target.closest('.see-all-category-btn')) {
+                        return;
+                    }
+                    
+                    // Remove selected class from all cards
+                    document.querySelectorAll('.article-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Add click handlers for Read Full Story buttons
+            document.querySelectorAll('.read-full-story-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Prevent triggering the card click
+                    const articleTitle = this.closest('.article-card').querySelector('h3, h4').textContent;
+                    alert(`Reading: ${articleTitle}`);
+                });
+            });
+            
+            // Add click handlers for See All buttons
+            document.querySelectorAll('.see-all-category-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Prevent triggering the card click
+                    const category = this.getAttribute('data-category');
+                    alert(`Loading all ${category} articles...`);
+                });
+            });
+            
+            // Add click handler for View All Articles button
+            const viewAllBtn = document.querySelector('.view-all-btn');
+            if (viewAllBtn) {
+                viewAllBtn.addEventListener('click', function() {
+                    alert('Loading all articles...');
+                });
+            }
+        }
+
+        // ========== FIXED SMALLER FLIP CLOCK - 12 HOUR FORMAT ==========
+        class FlipClock {
+            constructor() {
+                this.digits = {
+                    hourTens: document.getElementById('hour-tens'),
+                    hourOnes: document.getElementById('hour-ones'),
+                    minTens: document.getElementById('min-tens'),
+                    minOnes: document.getElementById('min-ones'),
+                    secTens: document.getElementById('sec-tens'),
+                    secOnes: document.getElementById('sec-ones'),
+                    msHundreds: document.getElementById('ms-hundreds'),
+                    msTens: document.getElementById('ms-tens'),
+                    msOnes: document.getElementById('ms-ones')
+                };
+                
+                this.ampmEl = document.getElementById('ampm');
+                this.dateEl = document.getElementById('liveDate');
+                this.tzEl = document.getElementById('timezone');
+                
+                this.lastValues = {
+                    hourTens: '0',
+                    hourOnes: '0',
+                    minTens: '0',
+                    minOnes: '0',
+                    secTens: '0',
+                    secOnes: '0',
+                    msHundreds: '0',
+                    msTens: '0',
+                    msOnes: '0',
+                    ampm: 'AM'
+                };
+                
+                // Initialize immediately
+                this.initClock();
+                this.update();
+                this.updateDateTime();
+                
+                // Update every 10ms for smooth milliseconds
+                setInterval(() => this.update(), 10);
+                
+                // Update date/timezone every second
+                setInterval(() => this.updateDateTime(), 1000);
+            }
+            
+            initClock() {
+                // Initialize all digit displays to current time
+                const now = new Date();
+                const hours = now.getHours();
+                const time12 = this.get12HourFormat(hours);
+                const hourStr = time12.hours;
+                const ampm = time12.ampm;
+                
+                // Set hour digits to current time
+                const hourTens = this.digits.hourTens;
+                const hourOnes = this.digits.hourOnes;
+                
+                if (hourTens) {
+                    const frontTens = hourTens.querySelector('.front');
+                    const backTens = hourTens.querySelector('.back');
+                    if (frontTens && backTens) {
+                        frontTens.textContent = hourStr[0];
+                        backTens.textContent = hourStr[0];
+                    }
+                }
+                
+                if (hourOnes) {
+                    const frontOnes = hourOnes.querySelector('.front');
+                    const backOnes = hourOnes.querySelector('.back');
+                    if (frontOnes && backOnes) {
+                        frontOnes.textContent = hourStr[1];
+                        backOnes.textContent = hourStr[1];
+                    }
+                }
+                
+                // Initialize AM/PM
+                if (this.ampmEl) {
+                    this.ampmEl.textContent = ampm;
+                }
+            }
+            
+            get12HourFormat(hours) {
+                let ampm = 'AM';
+                let h = hours;
+                
+                // Determine AM/PM
+                if (h >= 12) {
+                    ampm = 'PM';
+                }
+                
+                // Convert to 12-hour format
+                if (h > 12) {
+                    h = h - 12;
+                } else if (h === 0) {
+                    h = 12; // Midnight is 12 AM
+                }
+                
+                // Ensure 2-digit string
+                const hourStr = String(h).padStart(2, '0');
+                
+                return {
+                    hours: hourStr,
+                    ampm: ampm
+                };
+            }
+            
+            update() {
+                const now = new Date();
+                const hours = now.getHours();
+                const minutes = now.getMinutes();
+                const seconds = now.getSeconds();
+                const milliseconds = now.getMilliseconds();
+                
+                // Convert to 12-hour format
+                const time12 = this.get12HourFormat(hours);
+                const hourStr = time12.hours;
+                const ampm = time12.ampm;
+                
+                // Format other components
+                const minuteStr = String(minutes).padStart(2, '0');
+                const secondStr = String(seconds).padStart(2, '0');
+                const millisecondStr = String(milliseconds).padStart(3, '0');
+                
+                // Update each digit separately with flip animation
+                this.updateDigit(this.digits.hourTens, hourStr[0], this.lastValues.hourTens, 600);
+                this.updateDigit(this.digits.hourOnes, hourStr[1], this.lastValues.hourOnes, 600);
+                this.updateDigit(this.digits.minTens, minuteStr[0], this.lastValues.minTens, 600);
+                this.updateDigit(this.digits.minOnes, minuteStr[1], this.lastValues.minOnes, 600);
+                this.updateDigit(this.digits.secTens, secondStr[0], this.lastValues.secTens, 600);
+                this.updateDigit(this.digits.secOnes, secondStr[1], this.lastValues.secOnes, 600);
+                
+                // Update AM/PM indicator with animation
+                if (ampm !== this.lastValues.ampm && this.ampmEl) {
+                    this.ampmEl.textContent = ampm;
+                    this.ampmEl.style.animation = 'none';
+                    setTimeout(() => {
+                        this.ampmEl.style.animation = 'pulse 1.5s ease-in-out infinite';
+                    }, 10);
+                }
+                
+                // Update milliseconds digits with faster animation
+                this.updateDigit(this.digits.msHundreds, millisecondStr[0], this.lastValues.msHundreds, 200);
+                this.updateDigit(this.digits.msTens, millisecondStr[1], this.lastValues.msTens, 200);
+                this.updateDigit(this.digits.msOnes, millisecondStr[2], this.lastValues.msOnes, 200);
+                
+                // Store last values
+                this.lastValues = {
+                    hourTens: hourStr[0],
+                    hourOnes: hourStr[1],
+                    minTens: minuteStr[0],
+                    minOnes: minuteStr[1],
+                    secTens: secondStr[0],
+                    secOnes: secondStr[1],
+                    msHundreds: millisecondStr[0],
+                    msTens: millisecondStr[1],
+                    msOnes: millisecondStr[2],
+                    ampm: ampm
+                };
+            }
+            
+            updateDateTime() {
+                const now = new Date();
+                const options = { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                };
+                if (this.dateEl) {
+                    this.dateEl.textContent = now.toLocaleDateString(undefined, options);
+                }
+                if (this.tzEl) {
+                    this.tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                }
+            }
+            
+            updateDigit(element, newValue, oldValue, animationDuration) {
+                if (!element) return;
+                
+                if (newValue !== oldValue) {
+                    const front = element.querySelector('.front');
+                    const back = element.querySelector('.back');
+                    
+                    if (!front || !back) return;
+                    
+                    // Set back digit to new value
+                    back.textContent = newValue;
+                    
+                    // Add flipping class
+                    element.classList.add('flipping');
+                    
+                    // After animation completes, update front and remove flipping class
+                    setTimeout(() => {
+                        front.textContent = newValue;
+                        element.classList.remove('flipping');
+                    }, animationDuration);
+                }
+            }
+        }
+
+        // ========== INITIALIZE ALL COMPONENTS ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize tech visuals
+            createMatrixRain();
+            createFloatingDots();
+            
+            // Initialize flip clock (12-hour format)
+            // Will be initialized when clock section loads
+            
+            // Initialize other components
+            initBackToTop();
+            initKeyboardNavigation();
+            initErrorHandling();
+            initAnalytics();
+            
+            // Start lazy loading
+            initLazyLoading();
+        });
+
+        // ========== CHANGE 1: SECTION LOADING FUNCTIONS ==========
+        function loadTrendingSection(section) {
+            section.innerHTML = `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-6 sm:mb-8">
+                    <h2 class="text-xl sm:text-[24px] font-semibold text-gray-900">Trending Now</h2>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                    <div class="carousel-container shadow-strong relative" id="carouselContainer">
+                        <div class="carousel-track" id="carouselTrack">
+                            <!-- CHANGE 1: Carousel skeleton only -->
+                            <div class="carousel-slide">
+                                <div class="aspect-square">
+                                    <div class="carousel-skeleton-img"></div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="aspect-square">
+                                    <div class="carousel-skeleton-img"></div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="aspect-square">
+                                    <div class="carousel-skeleton-img"></div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="aspect-square">
+                                    <div class="carousel-skeleton-img"></div>
+                                </div>
+                            </div>
+                        </div>
+                       <button 
+                          class="carousel-arrow left-arrow absolute left-2 top-1/2 -translate-y-1/2 bg-white/30 hover:bg-white/80 p-1 rounded-md shadow-sm transition-all active:scale-95" 
+                          onclick="prevSlide()" 
+                          aria-label="Previous slide"
+                        >
+                          <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                          </svg>
+                        </button>
+                        <button 
+                          class="carousel-arrow right-arrow absolute right-2 top-1/2 -translate-y-1/2 bg-white/30 hover:bg-white/80 p-1 rounded-md shadow-sm transition-all active:scale-95" 
+                          onclick="nextSlide()" 
+                          aria-label="Next slide"
+                        >
+                          <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                          </svg>
+                        </button>
+                    </div>
+                    <div class="flex justify-center gap-2 mt-4" id="carouselDots">
+                        <!-- CHANGE 1: Carousel skeleton dots only -->
+                        <div class="carousel-skeleton w-8 h-2 rounded-full"></div>
+                        <div class="carousel-skeleton w-2 h-2 rounded-full"></div>
+                        <div class="carousel-skeleton w-2 h-2 rounded-full"></div>
+                        <div class="carousel-skeleton w-2 h-2 rounded-full"></div>
+                    </div>
+                </div>
+            `;
+            
+            // Initialize carousel after loading
+            setTimeout(() => {
+                initCarousel();
+                
+                // Show carousel arrows after a brief delay
+                setTimeout(() => {
+                    const arrows = document.querySelectorAll('.carousel-arrow');
+                    arrows.forEach(arrow => {
+                        arrow.style.opacity = '1';
+                    });
+                }, 500);
+            }, 100);
+        }
+
+        function loadNewsBarSection(section) {
+            section.innerHTML = `
+                <div class="news-bar">
+                    <div class="news-scroll" id="newsScroll">
+                        <!-- News items -->
+                        <div class="news-item">
+                            <span class="news-tag">AI</span>OpenAI launches GPT-5 with advanced features<span class="news-separator">|</span>
+                        </div>
+                        <div class="news-item">
+                            <span class="news-tag">HARDWARE</span>Nvidia announces RTX 5090 with 50% performance boost<span class="news-separator">|</span>
+                        </div>
+                        <div class="news-item">
+                            <span class="news-tag">MOBILE</span>iPhone 16 Pro leaks reveal groundbreaking camera<span class="news-separator">|</span>
+                        </div>
+                        <div class="news-item">
+                            <span class="news-tag">SOFTWARE</span>Windows 12 integrates AI assistant across all apps<span class="news-separator">|</span>
+                        </div>
+                        <div class="news-item">
+                            <span class="news-tag">GAMING</span>PlayStation 6 specs show 4x performance of PS5<span class="news-separator">|</span>
+                        </div>
+                        <!-- Duplicate for seamless loop -->
+                        <div class="news-item">
+                            <span class="news-tag">AI</span>OpenAI launches GPT-5 with advanced features<span class="news-separator">|</span>
+                        </div>
+                        <div class="news-item">
+                            <span class="news-tag">HARDWARE</span>Nvidia announces RTX 5090 with 50% performance boost<span class="news-separator">|</span>
+                        </div>
+                        <div class="news-item">
+                            <span class="news-tag">MOBILE</span>iPhone 16 Pro leaks reveal groundbreaking camera<span class="news-separator">|</span>
+                        </div>
+                        <div class="news-item">
+                            <span class="news-tag">SOFTWARE</span>Windows 12 integrates AI assistant across all apps<span class="news-separator">|</span>
+                        </div>
+                        <div class="news-item">
+                            <span class="news-tag">GAMING</span>PlayStation 6 specs show 4x performance of PS5<span class="news-separator">|</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadClockSection(section) {
+            section.innerHTML = `
+                <div class="clock-container rounded-2xl">
+                    <span class="ampm-indicator" id="ampm">AM</span>
+                    
+                    <div class="clock-layout w-full">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
+                            <div class="flex items-center gap-3">
+                                <div class="relative">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#12ABB0] animate-pulse"></div>
+                                    <div class="absolute inset-0 rounded-full bg-[#12ABB0] animate-ping opacity-75"></div>
+                                </div>
+                                <span class="text-xs uppercase tracking-wider text-gray-300 font-medium">Live Tech Timeline</span>
+                            </div>
+                            
+                            <div class="flex flex-col items-center sm:items-end gap-1">
+                                <div class="flex items-center justify-center">
+                                    <div class="mono-font text-xl sm:text-2xl font-bold text-white flex items-center justify-center" id="modernClock">
+                                        <div class="clock-digit" id="hour-tens">
+                                            <div class="top"></div>
+                                            <div class="bottom"></div>
+                                            <span class="digit front">0</span>
+                                            <span class="digit back">0</span>
+                                        </div>
+                                        <div class="clock-digit" id="hour-ones">
+                                            <div class="top"></div>
+                                            <div class="bottom"></div>
+                                            <span class="digit front">0</span>
+                                            <span class="digit back">0</span>
+                                        </div>
+                                        <span class="clock-separator">:</span>
+                                        <div class="clock-digit" id="min-tens">
+                                            <div class="top"></div>
+                                            <div class="bottom"></div>
+                                            <span class="digit front">0</span>
+                                            <span class="digit back">0</span>
+                                        </div>
+                                        <div class="clock-digit" id="min-ones">
+                                            <div class="top"></div>
+                                            <div class="bottom"></div>
+                                            <span class="digit front">0</span>
+                                            <span class="digit back">0</span>
+                                        </div>
+                                        <span class="clock-separator">:</span>
+                                        <div class="clock-digit" id="sec-tens">
+                                            <div class="top"></div>
+                                            <div class="bottom"></div>
+                                            <span class="digit front">0</span>
+                                            <span class="digit back">0</span>
+                                        </div>
+                                        <div class="clock-digit" id="sec-ones">
+                                            <div class="top"></div>
+                                            <div class="bottom"></div>
+                                            <span class="digit front">0</span>
+                                            <span class="digit back">0</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- MILLISECONDS -->
+                                    <div class="milliseconds-container">
+                                        <div class="milliseconds-digit" id="ms-hundreds">
+                                            <div class="top"></div>
+                                            <div class="bottom"></div>
+                                            <span class="digit front">0</span>
+                                            <span class="digit back">0</span>
+                                        </div>
+                                        <div class="milliseconds-digit" id="ms-tens">
+                                            <div class="top"></div>
+                                            <div class="bottom"></div>
+                                            <span class="digit front">0</span>
+                                            <span class="digit back">0</span>
+                                        </div>
+                                        <div class="milliseconds-digit" id="ms-ones">
+                                            <div class="top"></div>
+                                            <div class="bottom"></div>
+                                            <span class="digit front">0</span>
+                                            <span class="digit back">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center sm:text-right mt-1">
+                                    <div class="text-sm text-gray-300" id="liveDate">Loading...</div>
+                                    <div class="text-xs text-gray-400" id="timezone"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Re-initialize clock after loading
+            new FlipClock();
+        }
+
+        function loadFeaturedSection(section) {
+            section.innerHTML = `
+                <div class="flex items-center justify-between mb-6 sm:mb-8">
+                    <h2 class="text-xl sm:text-[24px] font-semibold text-gray-900">Featured</h2>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="featuredGrid">
+                    <!-- Content will be loaded here by JavaScript -->
+                </div>
+                <!-- ADDED: View All Articles Button -->
+                <div class="flex justify-center mt-10">
+                    <button class="view-all-btn">
+                        View all Articles
+                    </button>
+                </div>
+            `;
+            
+            // Load featured articles
+            setTimeout(() => {
+                initFeatured();
+            }, 100);
+        }
+
+        function loadCategoriesSection(section) {
+            section.innerHTML = `
+                <div class="bg-white rounded-2xl shadow-soft p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-6">Browse by Category</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" id="categoryGrid">
+                        <!-- Technology - COMPACT WITH ICON -->
+                        <div class="category-grid-item" data-target="technology">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Technology</h4>
+                            </div>
+                        </div>
+                        
+                        <!-- Science - COMPACT WITH ICON -->
+                        <div class="category-grid-item" data-target="science">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Science</h4>
+                            </div>
+                        </div>
+                        
+                        <!-- AI & Data - COMPACT WITH ICON -->
+                        <div class="category-grid-item" data-target="ai">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>AI & Data</h4>
+                            </div>
+                        </div>
+                        
+                        <!-- Cyber World - COMPACT WITH ICON -->
+                        <div class="category-grid-item" data-target="cyber">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Cyber World</h4>
+                            </div>
+                        </div>
+                        
+                        <!-- Future Tech - COMPACT WITH ICON -->
+                        <div class="category-grid-item" data-target="future">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Future Tech</h4>
+                            </div>
+                        </div>
+                        
+                        <!-- Reviews - COMPACT WITH ICON -->
+                        <div class="category-grid-item" data-target="reviews">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Reviews</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Initialize category grid click handlers
+            setTimeout(() => {
+                initCategoryGrid();
+            }, 100);
+        }
+
+        function loadPopularSection(section) {
+            section.innerHTML = `
+                <div class="flex items-center justify-between mb-6 sm:mb-8">
+                    <h2 class="text-xl sm:text-[24px] font-semibold text-gray-900">Last Week's Popular</h2>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Article 1 -->
+                    <article class="article-card bg-white rounded-2xl overflow-hidden shadow-elevated card-hover cursor-pointer gradient-border">
+                        <div class="category-card-content flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="tag">
+                                    <svg class="tag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                                        <circle cx="11.5" cy="4.5" r=".5"/>
+                                    </svg>
+                                    TECH
+                                </span>
+                                <span class="text-xs text-gray-500 flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    8 min
+                                </span>
+                            </div>
+                            <h3 class="text-[17px] font-semibold text-gray-900 leading-snug line-clamp-2 mb-3">Quantum Computer Breaks Encryption Record: What It Means for Security</h3>
+                            <p class="text-sm text-gray-600 mb-4 line-clamp-2 flex-1">Chinese research team demonstrates quantum computer capable of breaking RSA-2048 encryption in just 8 hours, sparking global security concerns.</p>
+                            <div class="flex items-center justify-between mt-auto">
+                                <div class="flex items-center gap-2">
+                                    <!-- GLOBE ICON WITH TIMESTAMP (BIGGER 13px) -->
+                                    <div class="timestamp-globe">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        ${formatTimestamp(new Date("2026-01-23T10:28:00"))}
+                                    </div>
+                                </div>
+                                <!-- Added Read Full Story button -->
+                                <button class="read-full-story-btn text-xs py-1 px-3">
+                                    Read Full Story
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 2 -->
+                    <article class="article-card bg-white rounded-2xl overflow-hidden shadow-elevated card-hover cursor-pointer gradient-border">
+                        <div class="category-card-content flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="tag">
+                                    <svg class="tag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="2" y1="12" x2="22" y2="12"/>
+                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                                    </svg>
+                                    SCIENCE
+                                </span>
+                                <span class="text-xs text-gray-500 flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    12 min
+                                </span>
+                            </div>
+                            <h3 class="text-[17px] font-semibold text-gray-900 leading-snug line-clamp-2 mb-3">Lab-Grown Human Brain Organoids Develop Eye Structures</h3>
+                            <p class="text-sm text-gray-600 mb-4 line-clamp-2 flex-1">Stanford scientists create brain organoids with primitive eye structures that respond to light, advancing brain research and retinal disease studies.</p>
+                            <div class="flex items-center justify-between mt-auto">
+                                <div class="flex items-center gap-2">
+                                    <!-- GLOBE ICON WITH TIMESTAMP (BIGGER 13px) -->
+                                    <div class="timestamp-globe">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        ${formatTimestamp(new Date("2026-01-22T10:30:00"))}
+                                    </div>
+                                </div>
+                                <!-- Added Read Full Story button -->
+                                <button class="read-full-story-btn text-xs py-1 px-3">
+                                    Read Full Story
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 3 -->
+                    <article class="article-card bg-white rounded-2xl overflow-hidden shadow-elevated card-hover cursor-pointer gradient-border">
+                        <div class="category-card-content flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="tag">
+                                    <svg class="tag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                        <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+                                        <path d="M16 17H7"></path>
+                                        <path d="M17 21H9"></path>
+                                    </svg>
+                                    AI
+                                </span>
+                                <span class="text-xs text-gray-500 flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    6 min
+                                </span>
+                            </div>
+                            <h3 class="text-[17px] font-semibold text-gray-900 leading-snug line-clamp-2 mb-3">AI Generates Original Mathematical Proofs, Surpassing Human Intuition</h3>
+                            <p class="text-sm text-gray-600 mb-4 line-clamp-2 flex-1">DeepMind's AlphaProof system discovers new mathematical theorems that had eluded mathematicians for decades, changing how we approach pure mathematics.</p>
+                            <div class="flex items-center justify-between mt-auto">
+                                <div class="flex items-center gap-2">
+                                    <!-- GLOBE ICON WITH TIMESTAMP (BIGGER 13px) -->
+                                    <div class="timestamp-globe">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        ${formatTimestamp(new Date("2025-12-15T10:30:00"))}
+                                    </div>
+                                </div>
+                                <!-- Added Read Full Story button -->
+                                <button class="read-full-story-btn text-xs py-1 px-3">
+                                    Read Full Story
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            `;
+            
+            // Setup card selection for popular articles
+            setTimeout(() => {
+                setupCardSelection();
+            }, 100);
+        }
+
+        function initCategoriesSections() {
+            const container = document.getElementById('categorySections');
+            if (!container) return;
+            
+            categories.forEach(cat => {
+                const primary = cat.articles[0];
+                const tagClass = primary.tag === 'Breaking' ? 'tag-breaking' : primary.tag === 'Analysis' ? 'tag-analysis' : 'tag-deep-dive';
+                const readTime = calculateReadTime(primary.wordCount);
+                
+                // Generate the secondary articles HTML
+                const secondaryArticlesHTML = cat.articles.slice(1).map(article => {
+                    return `
+                        <article class="article-card bg-white rounded-xl overflow-hidden shadow-soft card-hover cursor-pointer flex gap-4 category-secondary-card">
+                            <div class="w-24 flex-shrink-0">
+                                <div class="thumbnail-square-container">
+                                    <img src="${article.image}" alt="${article.title}" 
+                                         loading="lazy"
+                                         width="400"
+                                         height="400"
+                                         class="square-image"
+                                         onload="handleImageLoad(this)">
+                                </div>
+                            </div>
+                            <div class="flex-1 flex flex-col justify-center min-w-0">
+                                <div class="mb-1">
+                                    <h4 class="text-[15px] font-medium text-gray-900 leading-snug line-clamp-2">${article.title}</h4>
+                                </div>
+                                <p class="text-[13px] text-gray-600 line-clamp-2 mb-2">${article.desc}</p>
+                                <div class="flex items-center justify-between">
+                                    <!-- GLOBE ICON WITH TIMESTAMP (BIGGER 13px) -->
+                                    <div class="timestamp-globe">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        ${formatTimestamp(article.timestamp)}
+                                    </div>
+                                    <button class="read-full-story-btn text-xs py-1 px-3">
+                                        Read
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+                
+                const sectionHTML = `
+                    <section id="${cat.id}" class="max-w-7xl mx-auto px-4 sm:px-6 category-section" style="opacity: 1; transform: none;">
+                        <div class="${cat.bgClass} rounded-3xl px-[0.25rem] py-4 sm:px-[0.5rem] sm:py-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-lg sm:text-[22px] font-semibold text-gray-900">${cat.name}</h2>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-6 sm:mb-8">${cat.intro}</p>
+                            
+                            <div class="category-grid grid lg:grid-cols-2 gap-6">
+                                <!-- Primary Article - BIG CARD (same size as latest news) -->
+                                <div class="lg:col-span-1">
+                                    <article class="category-card card-hover cursor-pointer article-card">
+                                        <div class="square-image-container">
+                                            <img src="${primary.image}" alt="${primary.title}" 
+                                                 loading="lazy"
+                                                 width="400"
+                                                 height="400"
+                                                 class="square-image"
+                                                 onload="handleImageLoad(this)">
+                                        </div>
+                                        <div class="category-card-content">
+                                            <div class="flex items-center justify-between mb-3">
+                                                <span class="text-xs font-medium px-2.5 py-1 rounded-full ${tagClass}">
+                                                    ${primary.tag === 'Breaking' ? '<svg class="tag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>' : primary.tag === 'Analysis' ? '<svg class="tag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>' : '<svg class="tag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.1 4v16"/><path d="M4 19.9h16"/><path d="M4 4l16 16"/></svg>'}
+                                                    ${primary.tag}
+                                                </span>
+                                                <span class="text-xs text-gray-500 flex items-center gap-1">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                    </svg>
+                                                    ${readTime}
+                                                </span>
+                                            </div>
+                                            <h3 class="text-[17px] font-semibold text-gray-900 leading-snug mb-3">${primary.title}</h3>
+                                            <p class="text-sm text-gray-700 mb-4">${primary.excerpt}</p>
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-3">
+                                                    <!-- GLOBE ICON WITH TIMESTAMP (BIGGER 13px) -->
+                                                    <div class="timestamp-globe">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                        </svg>
+                                                        ${formatTimestamp(primary.timestamp)}
+                                                    </div>
+                                                </div>
+                                                <button class="read-full-story-btn">
+                                                    Read Full Story
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                                
+                                <!-- List Articles - In second column on desktop -->
+                                <div class="space-y-4 lg:col-span-1">
+                                    ${secondaryArticlesHTML}
+                                    
+                                    <!-- SEE ALL BUTTON - FIXED TEAL COLOR -->
+                                    <div class="pt-0">
+                                        <button class="see-all-category-btn" data-category="${cat.id}">
+                                            See All ${cat.name} Articles
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `;
+                
+                // Add section to container
+                container.insertAdjacentHTML('beforeend', sectionHTML);
+            });
+            
+            // Setup card selection for category sections
+            setTimeout(() => {
+                setupCardSelection();
+            }, 100);
+        }
+
+        // ========== MODIFIED: INITIALIZE CATEGORY GRID ==========
+        function initCategoryGrid() {
+            document.querySelectorAll('.category-grid-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    const targetElement = document.getElementById(target);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ========== 6B. ESTIMATED READ TIME ==========
+        function calculateReadTime(wordCount) {
+            const wordsPerMinute = 200;
+            const minutes = Math.ceil(wordCount / wordsPerMinute);
+            return `${minutes} min`;
+        }
+
+        function initBackToTop() {
+            const backToTop = document.getElementById('backToTop');
+            if (!backToTop) return;
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+            
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        function initKeyboardNavigation() {
+            document.addEventListener('keydown', (e) => {
+                // 'J' and 'K' for article navigation
+                if (e.key === 'j' || e.key === 'k') {
+                    e.preventDefault();
+                    const articles = document.querySelectorAll('.article-card');
+                    if (articles.length === 0) return;
+                    
+                    const currentIndex = Array.from(articles).findIndex(article => 
+                        article.getBoundingClientRect().top >= 0
+                    );
+                    
+                    if (e.key === 'j' && currentIndex < articles.length - 1) {
+                        articles[currentIndex + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else if (e.key === 'k' && currentIndex > 0) {
+                        articles[currentIndex - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        }
+
+        function initErrorHandling() {
+            // Image error fallback
+            document.addEventListener('error', (e) => {
+                if (e.target.tagName === 'IMG') {
+                    e.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNGMEY0RjgiLz48cGF0aCBkPSJNMTUwIDE1MEgyNTBWMjUwSDE1MFYxNTBaIiBmaWxsPSIjRDBFMUU0Ii8+PHBhdGggZD0iTTEwMCAzMDBIMzAwVjMzMEgxMDBWMzAwWiIgZmlsbD0iI0QwRTFFNCIvPjxwYXRoIGQ9Ik0xMDAgMjIwSDIwMFYyNTBIMTAwVjIyMFoiIGZpbGw9IiNEMEUxRTQiLz48L3N2Zz4=';
+                    e.target.alt = 'Image failed to load';
+                }
+            }, true);
+            
+            // Offline detection
+            window.addEventListener('offline', () => {
+                showNotification('You are offline. Some features may not work.');
+            });
+            
+            window.addEventListener('online', () => {
+                showNotification('You are back online!');
+            });
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-lg z-50 animate-fade-in';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function initAnalytics() {
+            // Track article views
+            document.querySelectorAll('.article-card').forEach((article, index) => {
+                article.addEventListener('click', () => {
+                    const title = article.querySelector('h3, h4')?.textContent || `Article ${index + 1}`;
+                    console.log('Article clicked:', title);
+                });
+            });
+            
+            // Track article count
+            const articleCount = document.querySelectorAll('.article-card').length;
+            const articleCountEl = document.getElementById('articleCount');
+            if (articleCountEl) {
+                articleCountEl.textContent = articleCount;
+            }
+        }
+
+        // ========== CHANGE 1: CAROUSEL WITH INFINITE SCROLL ==========
+        let currentSlide = 0;
+        let autoRotateInterval;
+        let carouselTrack;
+        let totalSlides;
+        
+        function initCarousel() {
+            const track = document.getElementById('carouselTrack');
+            const dotsContainer = document.getElementById('carouselDots');
+            
+            if (!track || !dotsContainer) return;
+            
+            carouselTrack = track;
+            
+            // Clear skeleton loaders after 1 second (simulating image loading)
+            setTimeout(() => {
+                track.innerHTML = '';
+                dotsContainer.innerHTML = '';
+                
+                // Create slides
+                trendingStories.forEach((story, i) => {
+                    const slide = document.createElement('div');
+                    slide.className = 'carousel-slide';
+                    slide.innerHTML = `
+                        <a href="${story.link}" target="_blank" class="block w-full h-full">
+                            <div class="aspect-square">
+                                <img src="${story.image}" alt="${story.title}" 
+                                     loading="lazy" 
+                                     width="800" 
+                                     height="800"
+                                     class="w-full h-full object-cover"
+                                     onload="handleImageLoad(this)">
+                            </div>
+                        </a>
+                    `;
+                    track.appendChild(slide);
+                });
+                
+                totalSlides = trendingStories.length;
+                
+                // Create dots
+                trendingStories.forEach((_, i) => {
+                    const dot = document.createElement('button');
+                    dot.className = 'w-2 h-2 rounded-full bg-gray-300 hover:bg-emerald-400 transition-all carousel-dot';
+                    dot.setAttribute('data-index', i);
+                    dot.addEventListener('click', () => goToSlide(parseInt(i)));
+                    dotsContainer.appendChild(dot);
+                });
+                
+                updateDots();
+                startAutoRotate();
+            }, 1000); // Show skeleton for 1 second
+        }
+
+        function startAutoRotate() {
+            stopAutoRotate();
+            autoRotateInterval = setInterval(() => {
+                nextSlide();
+            }, 5000);
+        }
+
+        function stopAutoRotate() {
+            if (autoRotateInterval) {
+                clearInterval(autoRotateInterval);
+            }
+        }
+
+        function updateDots() {
+            document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.classList.add('active');
+                    dot.style.backgroundColor = '#10b981';
+                } else {
+                    dot.classList.remove('active');
+                    dot.style.backgroundColor = 'rgba(203, 213, 225, 0.5)';
+                }
+            });
+        }
+
+        function goToSlide(index) {
+            if (!carouselTrack) return;
+            
+            currentSlide = index;
+            const translateX = -currentSlide * 100;
+            carouselTrack.style.transform = `translateX(${translateX}%)`;
+            
+            updateDots();
+        }
+
+        function nextSlide() {
+            if (!carouselTrack) return;
+            
+            currentSlide = (currentSlide + 1) % totalSlides;
+            carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateDots();
+        }
+
+        function prevSlide() {
+            if (!carouselTrack) return;
+            
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateDots();
+        }
+
+        // ========== FIXED: FEATURED ARTICLES ==========
+        function initFeatured() {
+            const grid = document.getElementById('featuredGrid');
+            if (!grid) return;
+            
+            featuredArticles.forEach(article => {
+                // SVG for tag
+                let tagSvg = '';
+                if (article.tag === 'Breaking') {
+                    tagSvg = '<svg class="tag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
+                } else if (article.tag === 'Analysis') {
+                    tagSvg = '<svg class="tag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>';
+                } else {
+                    tagSvg = '<svg class="tag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.1 4v16"/><path d="M4 19.9h16"/><path d="M4 4l16 16"/></svg>';
+                }
+                
+                const tagClass = article.tag === 'Breaking' ? 'tag-breaking' : article.tag === 'Analysis' ? 'tag-analysis' : 'tag-deep-dive';
+                const readTime = calculateReadTime(article.wordCount);
+                
+                grid.innerHTML += `
+                    <article class="article-card bg-white rounded-2xl overflow-hidden shadow-elevated card-hover cursor-pointer gradient-border">
+                        <div class="square-image-container">
+                            <img src="${article.image}" alt="${article.title}" 
+                                 loading="lazy"
+                                 width="400"
+                                 height="400"
+                                 class="square-image"
+                                 onload="handleImageLoad(this)">
+                        </div>
+                        <div class="category-card-content flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-medium px-2.5 py-1 rounded-full ${tagClass}">
+                                    ${tagSvg}${article.tag}
+                                </span>
+                                <span class="text-xs text-gray-500 flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    ${readTime}
+                                </span>
+                            </div>
+                            <h3 class="text-[17px] font-semibold text-gray-900 leading-snug line-clamp-2 mb-3">${article.title}</h3>
+                            <p class="text-sm text-gray-600 mb-4 line-clamp-2 flex-1">${article.excerpt}</p>
+                            <div class="flex items-center justify-between mt-auto">
+                                <div class="flex items-center gap-2">
+                                    <!-- GLOBE ICON WITH TIMESTAMP (BIGGER 13px) -->
+                                    <div class="timestamp-globe">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        ${formatTimestamp(article.timestamp)}
+                                    </div>
+                                </div>
+                                <button class="read-full-story-btn text-xs py-1 px-3">
+                                    Read Full
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+            
+            // Setup card selection for featured articles
+            setTimeout(() => {
+                setupCardSelection();
+                
+                // Load category sections after featured articles
+                initCategoriesSections();
+            }, 100);
+        }
+
+        // Pause carousel on hover
+        const carouselContainer = document.querySelector('.carousel-container');
+        if (carouselContainer) {
+            carouselContainer.addEventListener('mouseenter', stopAutoRotate);
+            carouselContainer.addEventListener('mouseleave', startAutoRotate);
+        }
+    </script>
+</body>
+</html>
